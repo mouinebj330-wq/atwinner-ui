@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaAI — Next-Gen Workflow Automation</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+  <header class="navbar container">
+    <div class="logo">Nova<span>AI</span></div>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a href="#pricing" class="btn-primary">Start Free Trial</a>
+  </header>
+
+  <section class="hero container">
+    <span class="badge">✨ Powered by Autonomous AI Agents</span>
+    <h1>Automate your repetitive work in <span>one single click.</span></h1>
+    <p>Connect your documents, emails, and databases. NovaAI drafts responses, extracts data, and updates your CRM 24/7.</p>
+    <div class="hero-btns">
+      <a href="#pricing" class="btn-gradient">Get Started Free</a>
+      <a href="#features" class="btn-outline">See How It Works</a>
+    </div>
+  </section>
+
+  <section id="features" class="features-grid container">
+    <div class="card span-2">
+      <span class="tag teal">INSTANT SYNC</span>
+      <h3>2-Way Database & API Integration</h3>
+      <p>Sync effortlessly with Notion, Slack, HubSpot, and PostgreSQL without writing a single line of glue code.</p>
+      <div class="flow-box">
+        <span class="node">Webhook Trigger</span>
+        <span class="arrow">➔</span>
+        <span class="node active">AI Processing</span>
+        <span class="arrow">➔</span>
+        <span class="node">CRM Updated</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <span class="tag indigo">SECURITY FIRST</span>
+        <h3>SOC2 & End-to-End Encrypted</h3>
+        <p>Your data is never used to train public models. Full isolation guaranteed.</p>
+      </div>
+      <div class="uptime-stat">99.99% Uptime</div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing-section container">
+    <div class="section-title">
+      <h2>Simple, Transparent Pricing</h2>
+      <p>Switch between monthly and yearly billing (Save 20%).</p>
+      <div class="toggle-wrap">
+        <button id="btn-monthly" class="toggle-btn active" onclick="toggleBilling('monthly')">Monthly</button>
+        <button id="btn-yearly" class="toggle-btn" onclick="toggleBilling('yearly')">Yearly (-20%)</button>
+      </div>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="card">
+        <span class="plan-name">Starter</span>
+        <div class="price-row">
+          <strong id="price-starter">$29</strong>
+          <span>/ month</span>
+        </div>
+        <ul class="plan-list">
+          <li>✓ Up to 5,000 AI tasks / month</li>
+          <li>✓ 10 active workflows</li>
+          <li>✓ Standard email support</li>
+        </ul>
+        <button class="btn-outline full">Choose Starter</button>
+      </div>
+
+      <div class="card pro-card">
+        <div class="pro-header">
+          <span class="plan-name">Pro Growth</span>
+          <span class="popular-pill">Most Popular</span>
+        </div>
+        <div class="price-row">
+          <strong id="price-pro" class="teal-text">$79</strong>
+          <span>/ month</span>
+        </div>
+        <ul class="plan-list">
+          <li>✓ Unlimited AI tasks & agents</li>
+          <li>✓ Custom API & Webhooks</li>
+          <li>✓ Priority 24/7 live chat support</li>
+        </ul>
+        <button class="btn-gradient full">Choose Pro</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    © 2026 NovaAI Inc. Engineered for speed.
+  </footer>
+
+  <script>
+    function toggleBilling(plan) {
+      const btnM = document.getElementById('btn-monthly');
+      const btnY = document.getElementById('btn-yearly');
+      const pStarter = document.getElementById('price-starter');
+      const pPro = document.getElementById('price-pro');
+
+      if (plan === 'yearly') {btnY.classList.add('active');
+        btnM.classList.remove('active');
+        pStarter.textContent = '$23';
+        pPro.textContent = '$63';
+      } else {
+        btnM.classList.add('active');
+        btnY.classList.remove('active');
+        pStarter.textContent = '$29';
+        pPro.textContent = '$79';
+      }
+    }
+  </script>
+</body>
+</html>

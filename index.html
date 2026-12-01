@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Atwinner UI — 100+ Production-ready Bento Grid web templates built with HTML, CSS, Tailwind, and JavaScript." />
+  <title>Atwinner UI — Modern Bento Web Templates</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <header class="navbar container">
+    <div class="logo">Atwinner<span>.ui</span></div>
+    <nav class="nav-links">
+      <a href="#templates">Templates</a>
+      <a href="#bundle" class="btn-sm">All-Access Bundle</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero Bento Section -->
+    <section class="hero-bento">
+      <div class="bento-card hero-main">
+        <span class="badge">✨ HTML / CSS / Tailwind / JS</span>
+        <h1>Launch sleek websites in minutes, not weeks.</h1>
+        <p>Production-ready, ultra-fast Bento Grid templates with soothing color palettes and zero heavy bloat.</p>
+        <div class="hero-actions">
+          <a href="#templates" class="btn-primary">Explore Library</a>
+          <a href="#bundle" class="btn-secondary">Get Full Bundle ($59)</a>
+        </div>
+      </div>
+
+      <div class="bento-card hero-stat-1">
+        <span class="stat-number" id="template-count">0</span>
+        <span class="stat-label">Ready-to-Use Templates</span>
+      </div>
+
+      <div class="bento-card hero-stat-2">
+        <span class="stat-number">2-in-1</span>
+        <span class="stat-label">Pure CSS + Tailwind Versions</span>
+      </div>
+    </section>
+
+    <!-- Search & Filter Control Bar -->
+    <section id="templates" class="section-block">
+      <div class="section-header">
+        <h2>Template Library</h2>
+        <p>Filter by category or search by keyword. Instant digital download.</p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-tabs" id="filter-tabs">
+          <button class="filter-btn active" data-category="all">All</button>
+          <button class="filter-btn" data-category="portfolio">Portfolio</button>
+          <button class="filter-btn" data-category="saas">SaaS & AI</button>
+          <button class="filter-btn" data-category="business">Restaurants & Local</button>
+          <button class="filter-btn" data-category="ecommerce">E-Commerce</button>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Search templates (e.g., Bento, AI, Menu)..." />
+        </div>
+      </div>
+
+      <!-- Dynamic Templates Grid -->
+      <div class="templates-grid" id="templates-grid"></div>
+      <p id="no-results" class="no-results" style="display: none;">No templates match your search. Try another keyword.</p>
+    </section>
+
+    <!-- Bundle Offer Banner -->
+    <section id="bundle" class="bento-card bundle-banner">
+      <div class="bundle-info">
+        <span class="badge">🔥 All-Access Pass</span>
+        <h2>Unlock All Current & Future 100+ Templates</h2>
+        <p>One-time payment. Includes Pure CSS, Tailwind CSS, and commercial client licenses.</p>
+      </div>
+      <div class="bundle-cta">
+        <div class="bundle-price">
+          <span class="old-price">$199</span>
+          <span class="new-price">$59</span>
+        </div>
+        <button class="btn-primary" onclick="buyNow(event, 'All-Access 100+ Bundle', 59)">Get Lifetime Access</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>© 2026 Atwinner UI. Engineered for speed and clean design.</p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <!-- Quick Preview Modal -->
+  <div id="preview-modal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-box bento-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="badge" id="modal-category">Portfolio</span>
+          <h3 id="modal-title">Template Title</h3>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+
+      <p id="modal-desc" class="modal-description"></p>
+
+      <div class="modal-features">
+        <h4>What's Included:</h4>
+        <ul id="modal-checklist">
+          <li>✓ Clean, commented HTML5, CSS3 & Vanilla JS files</li>
+          <li>✓ Fully responsive Bento Grid layout (Mobile, Tablet, Desktop)</li>
+          <li>✓ 1-Click Color Theme customization via CSS Variables</li>
+          <li>✓ Commercial License for unlimited personal & client projects</li>
+        </ul>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-price-tag">
+          <span>One-time payment</span>
+          <strong id="modal-price">$29</strong>
+        </div>
+        <div class="modal-buttons">
+          <a id="modal-live-link" href="#" target="_blank" class="btn-secondary">Open Full Live Demo ↗</a>
+          <button id="modal-buy-btn" class="btn-primary">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

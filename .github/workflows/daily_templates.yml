@@ -1,41 +1,36 @@
-DAILY_BATCH = [
-    {
-        "category": "saas",
-        "type_instruction": """
-        Create a premium commercial AI SaaS landing page.
-        Include:
-        - Stunning hero section
-        - Professional navigation
-        - Product dashboard mockup
-        - Feature sections with icons
-        - Pricing plans
-        - Testimonials
-        - FAQ section
-        - Strong call to action
-        - Professional footer
+name: Daily 6 AI Templates & Gumroad Sync
 
-        Design: Premium dark Bento Grid,
-        elegant typography, polished spacing,
-        subtle animations and responsive layout.
-        """
-    },
-    {
-        "category": "portfolio",
-        "type_instruction": """
-        Create a premium creative developer portfolio.
-        Include:
-        - Unique hero section
-        - Personal introduction
-        - Featured projects gallery
-        - Skills and services
-        - Work experience
-        - Client testimonials
-        - Contact section
-        - Professional footer
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
 
-        Design: Minimalist editorial aesthetic,
-        beautiful typography, refined animations,
-        modern layouts and responsive design.
-        """
-    }
-]
+permissions:
+  contents: write
+
+jobs:
+  build-and-sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install requests
+
+      - name: Run AI Generator & Gumroad Sync
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+        run: python auto_generator.py
+
+      - name: Push updates to GitHub
+        run: |
+          git config --local user.email "bot@atwinner.ui"
+          git config --local user.name "Atwinner AI Bot"
+          git add .
+          git commit -m "Auto: Generate AI templates" || exit 0
+          git push

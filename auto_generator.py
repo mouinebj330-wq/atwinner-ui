@@ -5,18 +5,52 @@ import time
 import zipfile
 import requests
 from datetime import datetime
+from html.parser import HTMLParser
 
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 GUMROAD_ACCESS_TOKEN = os.environ.get("GUMROAD_ACCESS_TOKEN")
 
 TODAY_DATE = datetime.now().strftime("%Y-%m-%d")
 DAILY_BATCH = [
-    {"category": "saas", "type_instruction": "Modern AI SaaS landing page with pricing table, feature cards, and dark Bento Grid aesthetic."},
-    {"category": "saas", "type_instruction": "AI productivity tool or AI agent platform landing page with UI mockups and clean typography."},
-    {"category": "saas", "type_instruction": "AI creative studio (image, video, or audio generation) landing page with showcase gallery."},
-    {"category": "portfolio", "type_instruction": "Minimalist creative developer or designer Bento Grid portfolio with project cards."},
-    {"category": "experimental", "type_instruction": "Quirky, eccentric, avant-garde web template (neo-brutalism, retro OS 95, or cyber-y2k)."},
-    {"category": "trending", "type_instruction": f"Web template inspired by the hottest tech or design trends around {TODAY_DATE}."}
+    {
+        "category": "saas",
+        "type_instruction": """
+        Create a premium commercial AI SaaS landing page.
+        Include:
+        - Stunning hero section
+        - Professional navigation
+        - Product dashboard mockup
+        - Feature sections with icons
+        - Pricing plans
+        - Testimonials
+        - FAQ section
+        - Strong call to action
+        - Professional footer
+
+        Design: Premium dark Bento Grid,
+        elegant typography, polished spacing,
+        subtle animations and responsive layout.
+        """
+    },
+    {
+        "category": "portfolio",
+        "type_instruction": """
+        Create a premium creative developer portfolio.
+        Include:
+        - Unique hero section
+        - Personal introduction
+        - Featured projects gallery
+        - Skills and services
+        - Work experience
+        - Client testimonials
+        - Contact section
+        - Professional footer
+
+        Design: Minimalist editorial aesthetic,
+        beautiful typography, refined animations,
+        modern layouts and responsive design.
+        """
+    }
 ]
 
 def ask_ai(system_msg, user_msg):
@@ -81,6 +115,123 @@ def ask_ai(system_msg, user_msg):
 
     raise RuntimeError("Groq retries exhausted")
 
+class TemplateHTMLChecker(HTMLParser):
+
+    def __init__(self):
+        super().__init__()
+        self.in_body = False
+        self.tags = {}
+        self.ids = set()
+        self.internal_links = []
+        self.has_viewport = False
+        self.body_text = []
+
+    def handle_starttag(self, tag, attrs):
+        self.tags[tag] = self.tags.get(tag, 0) + 1
+
+        if tag == "body":
+            self.in_body = True
+
+        attrs = dict(attrs)
+
+        if attrs.get("id"):
+            self.ids.add(attrs["id"])
+
+        href = attrs.get("href", "")
+
+        if href.startswith("#") and len(href) > 1:
+            self.internal_links.append(href[1:])
+
+        if (
+            tag == "meta"
+            and attrs.get("name", "").lower() == "viewport"
+        ):
+            self.has_viewport = True
+
+    def handle_endtag(self, tag):
+        if tag == "body":
+            self.in_body = False
+
+    def handle_data(self, data):
+        if self.in_body:
+            self.body_text.append(data)
+
+
+def validate_html(html_code):
+
+    errors = []
+
+    if not html_code or len(html_code.strip()) < 800:
+        errors.append("HTML content is too short")
+
+    html = html_code.lower()
+
+    if not html.lstrip().startswith("<!doctype html"):
+        errors.append("Missing HTML5 DOCTYPE")
+
+    checker = TemplateHTMLChecker()
+
+    try:
+        checker.feed(html_code)
+        checker.close()
+    except Exception as e:
+        errors.append(f"HTML parsing error: {e}")
+        return errors
+
+    required_tags = [
+        "html",
+        "head",
+        "body",
+        "title",
+        "style"
+    ]
+
+    for tag in required_tags:
+        if checker.tags.get(tag, 0) == 0:
+            errors.append(f"Missing required tag: <{tag}>")
+
+    if not checker.has_viewport:
+        errors.append("Missing responsive viewport meta tag")
+
+    if "@media" not in html:
+        errors.append("Missing responsive CSS media queries")
+
+    # Check for placeholder content
+    placeholders = [
+        "lorem ipsum",
+        "placeholder",
+        "coming soon",
+        "your brand",
+        "your name",
+        "replace this text"
+    ]
+
+    for phrase in placeholders:
+        if phrase in html:
+            errors.append(f"Placeholder content found: {phrase}")
+
+    # Check internal navigation links
+    for link in checker.internal_links:
+        if link not in checker.ids:
+            errors.append(f"Broken internal link: #{link}")
+
+    # Check meaningful page content
+    visible_text = " ".join(checker.body_text)
+
+    if len(visible_text.strip()) < 150:
+        errors.append("Insufficient visible page content")
+
+    if errors:
+        print("QUALITY CHECK: FAILED")
+
+        for error in errors:
+            print(f" - {error}")
+
+    else:
+        print("QUALITY CHECK: PASSED")
+
+    return errors
+
 def generate_single_template(spec, existing_titles):
     # الخطوة 1: توليد البيانات التعريفية فقط بصيغة JSON خفيفة ومضمونة
     meta_prompt = f"""
@@ -101,15 +252,63 @@ def generate_single_template(spec, existing_titles):
 
     # الخطوة 2: توليد كود الموقع الكامل (HTML + CSS مدمج) مباشرة بدون قيود JSON
     code_prompt = f"""
-    Build a complete, stunning, responsive single-file HTML5 landing page (with embedded <style> CSS inside <head>) for:
-    Title: {meta['title']}
-    Concept: {meta['description']}
-    Style Direction: {spec['type_instruction']}
-    Include modern typography, responsive grid/flexbox layout, hover animations, hero section, features, and footer.
-    Output ONLY the complete HTML code starting with <!DOCTYPE html>.
-    """
+        Build a premium, production-quality, responsive
+        single-file HTML5 landing page.
+
+        Title: {meta['title']}
+        Concept: {meta['description']}
+        Style Direction: {spec['type_instruction']}
+
+        DESIGN REQUIREMENTS:
+        - Stunning professional hero section.
+        - Premium modern navigation.
+        - Beautiful typography and spacing.
+        - Professional feature cards.
+        - High-quality visual hierarchy.
+        - Modern animations and hover effects.
+        - Responsive mobile-first layout.
+        - Consistent colors and CSS variables.
+        - Beautiful footer.
+        - Realistic sample content.
+
+        FUNCTIONAL REQUIREMENTS:
+        - All navigation links must work.
+        - Buttons must have meaningful actions.
+        - Mobile navigation must work.
+        - No broken links.
+        - Semantic HTML5.
+        - Accessible markup.
+        - Embedded CSS inside the head.
+        - No paid external dependencies.
+        - No placeholder text or lorem ipsum.
+        - No empty sections.
+
+        QUALITY REQUIREMENTS:
+        - Commercial-quality design.
+        - Unique visual identity.
+        - Clean and maintainable code.
+        - Consistent spacing and alignment.
+        - Desktop, tablet and mobile support.
+        - Complete standalone HTML file.
+
+        OUTPUT:
+        Return ONLY complete HTML code.
+        Start with <!DOCTYPE html>.
+        Do not include Markdown code fences.
+"""
     html_raw = ask_ai("You are a world-class frontend designer. Output ONLY raw HTML code.", code_prompt)
     html_code = clean_code_fences(html_raw)
+
+    # STEP 3: Automatic quality inspection
+    validation_errors = validate_html(html_code)
+
+    if validation_errors:
+        raise ValueError(
+            "Template rejected by quality checker: "
+            + "; ".join(validation_errors)
+        )
+
+    print("Template passed all quality checks!")
 
     slug = f"{meta['slug']}-{int(time.time())}"
     demo_dir = f"templates/{slug}"
@@ -160,7 +359,7 @@ def generate_daily_batch():
             with open("templates.json", "w", encoding="utf-8") as f:
                 json.dump(templates, f, indent=2, ensure_ascii=False)
             print(f"Successfully generated: {new_item['title']}")
-            time.sleep(20)
+            time.sleep(30)
         except Exception as e:
             print(f"Error generating template {index} ({spec['category']}): {e}")
 

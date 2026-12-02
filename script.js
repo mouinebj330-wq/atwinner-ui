@@ -7,7 +7,8 @@ const templatesData = [
     description: "Minimalist Bento Grid portfolio designed to showcase projects, skills, and services cleanly.",
     tags: ["HTML/CSS", "Tailwind Ready", "JS"],
     previewClass: "preview-1",
-    demoUrl: "templates/portfolio-pro/index.html"
+    demoUrl: "templates/portfolio-pro/index.html",
+    buyUrl: "https://mouine3.gumroad.com/l/kkddi?wanted=true" // ضع رابط هذا القالب هنا لاحقاً
   },
   {
     id: 2,
@@ -17,7 +18,8 @@ const templatesData = [
     description: "High-converting startup landing page with pricing toggles, feature cards, and smooth animations.",
     tags: ["HTML/CSS", "Tailwind", "GSAP"],
     previewClass: "preview-2",
-    demoUrl: "templates/ai-saas/index.html"
+    demoUrl: "templates/ai-saas/index.html",
+    buyUrl: "https://mouine3.gumroad.com/l/kkddi?wanted=true" // رابط قالب AI SaaS الجاهز
   },
   {
     id: 3,
@@ -27,7 +29,8 @@ const templatesData = [
     description: "Interactive digital menu and restaurant showcase with instant WhatsApp order integration.",
     tags: ["HTML/CSS", "Vanilla JS"],
     previewClass: "preview-3",
-    demoUrl: "#"
+    demoUrl: "#",
+    buyUrl: "https://mouine3.gumroad.com/l/kkddi?wanted=true" // ضع رابط هذا القالب هنا لاحقاً
   }
 ];
 
@@ -40,7 +43,9 @@ const countDisplay = document.getElementById('template-count');
 let currentCategory = 'all';
 let currentSearch = '';
 
-countDisplay.textContent = `${templatesData.length}+`;
+if (countDisplay) {
+  countDisplay.textContent = `${templatesData.length}+`;
+}
 
 function renderTemplates() {
   const filtered = templatesData.filter(item => {
@@ -101,9 +106,7 @@ function openQuickPreview(id) {
   document.getElementById('modal-price').textContent = `$${item.price}`;
 
   const liveLink = document.getElementById('modal-live-link');
-  liveLink.href = item.demoUrl;
-
-  const buyBtn = document.getElementById('modal-buy-btn');
+  liveLink.href = item.demoUrl;const buyBtn = document.getElementById('modal-buy-btn');
   buyBtn.onclick = (e) => buyNow(e, item.title, item.price);
 
   document.getElementById('preview-modal').classList.add('active');
@@ -113,7 +116,8 @@ function closeModal() {
   document.getElementById('preview-modal').classList.remove('active');
 }
 
-filterButtons.forEach(btn => {btn.addEventListener('click', () => {
+filterButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
     filterButtons.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     currentCategory = btn.dataset.category;
@@ -128,27 +132,31 @@ searchInput.addEventListener('input', (e) => {
 
 function showToast(message) {
   const toast = document.getElementById('toast');
+  if (!toast) return;
   toast.textContent = message;
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 3200);
 }
 
-function buyItem(event, itemName, price) {
-  event.preventDefault();
+// دالة الشراء الموحدة لجميع الأزرار
+function buyNow(event, itemName, price) {
+  if (event) event.preventDefault();
 
-  // ضع هنا روابط منتجاتك من Gumroad حسب اسم كل منتج في موقعك
-  const gumroadLinks = {
-    'Atwinner AI SaaS': 'https://mouine3.gumroad.com/l/kkddi?wanted=true',
-    'Full Bundle': 'https://gumroad.com',
-    'Template 1': 'https://gumroad.com',
-    'Template 2': 'https://gumroad.com'
-  };
-
-  // البحث عن الرابط المناسب للمنتج، أو استخدام الرابط الرئيسي كاحتياطي
-  const checkoutUrl = gumroadLinks[itemName] || 'https://gumroad.com';
+  // البحث عن القالب في القائمة لجلب رابطه مباشرة
+  const foundTemplate = templatesData.find(t => t.title === itemName);
+  
+  // رابط الباقة الكاملة أو الرابط الاحتياطي
+  const bundleLink = 'https://mouine3.gumroad.com/l/kkddi?wanted=true';
+  
+  const checkoutUrl = foundTemplate ? foundTemplate.buyUrl : bundleLink;
 
   showToast(`Opening checkout for: ${itemName}...`);
   window.open(checkoutUrl, '_blank');
+}
+
+// دعم الاسم القديم buyItem في حال كان مستخدماً في زر Full Bundle في HTML
+function buyItem(event, itemName, price) {
+  buyNow(event, itemName, price);
 }
 
 // تبديل ألوان المتجر بضغطة زر

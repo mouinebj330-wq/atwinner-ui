@@ -5,7 +5,7 @@ import zipfile
 import requests
 from datetime import datetime
 
-MODELS_TOKEN = os.environ.get("MODELS_TOKEN")
+MODELS_API_KEY = os.environ.get("GROQ_API_KEY")
 GUMROAD_ACCESS_TOKEN = os.environ.get("GUMROAD_ACCESS_TOKEN")
 
 TODAY_DATE = datetime.now().strftime("%Y-%m-%d")
@@ -19,30 +19,46 @@ DAILY_BATCH = [
 ]
 
 def ask_ai(system_msg, user_msg):
+    if not GROQ_API_KEY:
+        raise ValueError("GROQ_API_KEY is missing from GitHub Secrets")
+
+    url = "https://api.groq.com/openai/v1/chat/completions"
+
     response = requests.post(
-        url="https://azure.com",
+        url,
         headers={
-            "Authorization": f"Bearer {MODELS_TOKEN}",
+            "Authorization": f"Bearer {GROQ_API_KEY}",
             "Content-Type": "application/json"
         },
         json={
-            "model": "gpt-4o",
+            "model": "openai/gpt-oss-20b",
             "messages": [
                 {"role": "system", "content": system_msg},
                 {"role": "user", "content": user_msg}
             ],
             "temperature": 0.7,
-            "max_tokens": 4000
+            "max_completion_tokens": 4000
         },
         timeout=120
     )
+
     if response.status_code != 200:
-        raise Exception(f"API Error {response.status_code}: {response.text}")
-    
-    data = response.json()
-    content = data["choices"][0]["message"]["content"]
-    if not content:
-        raise Exception(f"Empty AI response: {data}")
+        raise RuntimeError(
+            f"Groq API Error {response.status_code}: "
+            f"{response.text[:1000]}"
+        )
+
+    try:
+        data = response.json()
+        content = data["choices"][0]["message"]["content"]
+    except (ValueError, KeyError, IndexError, TypeError) as error:
+        raise RuntimeError(
+            f"Invalid Groq response: {response.text[:1000]}"
+        ) from error
+
+    if not content or not content.strip():
+        raise RuntimeError("Groq returned empty content")
+
     return content.strip()
 
 def clean_code_fences(text):
@@ -138,34 +154,68 @@ def generate_daily_batch():
             print(f"Error generating template {index} ({spec['category']}): {e}")
 
 def sync_gumroad_links():
-    if not GUMROAD_ACCESS_TOKEN or not os.path.exists("templates.json"):
+    if not GUMROAD_ACCESS_TOKEN:
+        print("Gumroad token missing. Skipping sync.")
         return
+
+    if not os.path.exists("templates.json"):
+        print("templates.json not found. Skipping sync.")
+        return
+
     try:
-        res = requests.get("https://gumroad.com", params={"access_token": GUMROAD_ACCESS_TOKEN}, timeout=30)
-        if res.status_code != 200:
-            return
-        products = res.json().get("products", [])
+        res = requests.get(
+            "https://api.gumroad.com/v2/products",
+            params={"access_token": GUMROAD_ACCESS_TOKEN},
+            timeout=30
+        )
+
+        res.raise_for_status()
+        result = res.json()
+
+        if not result.get("success"):
+            raise RuntimeError(f"Gumroad API error: {result}")
+
+        products = result.get("products", [])
+
         with open("templates.json", "r", encoding="utf-8") as f:
             templates = json.load(f)
 
         updated = False
+
         for prod in products:
             if not prod.get("published"):
                 continue
-            for t in templates:
-                if prod["name"].strip().lower() == t["title"].strip().lower():
-                    new_url = f"{prod['short_url']}?wanted=true"
-                    if t["buyUrl"] != new_url:
-                        t["buyUrl"] = new_url
-                        t["price"] = int(prod["price"] / 100)
-                        updated = True
+
+            for template in templates:
+                if (
+                    prod.get("name", "").strip().lower()
+                    == template.get("title", "").strip().lower()
+                ):
+                    new_url = prod.get("short_url")
+
+                    if new_url:
+                        new_url += "?wanted=true"
+
+                        if template.get("buyUrl") != new_url:
+                            template["buyUrl"] = new_url
+                            template["price"] = int(
+                                prod.get("price", 2900) / 100
+                            )
+                            updated = True
 
         if updated:
             with open("templates.json", "w", encoding="utf-8") as f:
-                json.dump(templates, f, indent=2, ensure_ascii=False)
+                json.dump(
+                    templates, f, indent=2, ensure_ascii=False
+                )
+
+            print("Gumroad links synchronized successfully.")
+        else:
+            print("No Gumroad links needed updating.")
+
     except Exception as e:
-        print(f"Skipping Gumroad sync: {e}")
+        print(f"Gumroad sync failed: {e}")
 
 if __name__ == "__main__":
-    sync_gumroad_links()
     generate_daily_batch()
+    sync_gumroad_links()

@@ -1,0 +1,13 @@
+[
+  {
+    "id": 1,
+    "title": "Developer Portfolio Pro",
+    "category": "portfolio",
+    "price": 29,
+    "description": "Minimalist Bento Grid portfolio designed to showcase projects, skills, and services cleanly.",
+    "tags": ["HTML/CSS", "Tailwind Ready", "JS"],
+    "previewClass": "preview-1",
+    "demoUrl": "templates/portfolio-pro/index.html",
+    "buyUrl": "https://gumroad.com"
+  }
+]

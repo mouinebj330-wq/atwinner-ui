@@ -3,15 +3,11 @@ import json
 import time
 import zipfile
 import requests
-import google.generativeai as genai
 from datetime import datetime
 
-# 1. إعداد المفاتيح (تُحفظ في إعدادات GitHub Secrets)
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
+# 1. إعداد المفاتيح (GITHUB_TOKEN يتوفر تلقائياً داخل GitHub Actions!)
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
 GUMROAD_ACCESS_TOKEN = os.environ.get("GUMROAD_ACCESS_TOKEN")
-
-genai.configure(api_key=GEMINI_API_KEY)
-model = genai.GenerativeModel('gemini-2.5-flash')
 
 # 2. تحديد القوالب الستة المطلوبة يومياً
 TODAY_DATE = datetime.now().strftime("%Y-%m-%d")
@@ -60,25 +56,42 @@ def generate_single_template(spec, existing_titles):
       "css_code": "Full modern style.css code"
     }}
     """
-    response = model.generate_content(prompt)
-    clean_json = response.text.strip()
-    if clean_json.startswith("```json"):
-        clean_json = clean_json[7:]
-    if clean_json.startswith("```"):
-        clean_json = clean_json[3:]
-    if clean_json.endswith("```"):
-        clean_json = clean_json[:-3]
     
-    data = json.loads(clean_json.strip())
+    response = requests.post(
+        url="https://azure.com",
+        headers={
+            "Authorization": f"Bearer {GITHUB_TOKEN}",
+            "Content-Type": "application/json"
+        },
+        json={
+            "model": "gpt-4o",
+            "messages": [
+                {"role": "system", "content": "You are an expert UI/UX web developer. Output ONLY raw valid JSON without markdown code fences."},
+                {"role": "user", "content": prompt}
+            ],
+            "temperature": 0.7
+        },
+        timeout=120
+    )
+    
+    response.raise_for_status()
+    result_text = response.json()["choices"][0]["message"]["content"].strip()
+    
+    if result_text.startswith("```json"):
+        result_text = result_text[7:]
+    if result_text.startswith("```"):
+        result_text = result_text[3:]
+    if result_text.endswith("```"):
+        result_text = result_text[:-3]
+    
+    data = json.loads(result_text.strip())
 
-    # إضافة الطابع الزمني لتجنب تعارض الأسماء نهائياً
     slug = f"{data['slug']}-{int(time.time())}"
     demo_dir = f"templates/{slug}"
     zip_dir = "ready_to_upload"
     os.makedirs(demo_dir, exist_ok=True)
     os.makedirs(zip_dir, exist_ok=True)
 
-    # حفظ ملفات القالب للمعاينة الحية
     with open(f"{demo_dir}/index.html", "w", encoding="utf-8") as f:
         f.write(data["html_code"])
     with open(f"{demo_dir}/style.css", "w", encoding="utf-8") as f:
@@ -86,7 +99,6 @@ def generate_single_template(spec, existing_titles):
     with open(f"{demo_dir}/README.txt", "w", encoding="utf-8") as f:
         f.write(f"# {data['title']}\n\n1. Extract the ZIP.\n2. Open index.html in your browser.\n3. Customize text and colors easily.\n\n© Atwinner.ui")
 
-    # ضغط القالب في ملف ZIP لرفعه على Gumroad
     zip_path = f"{zip_dir}/{slug}.zip"
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
         for file_name in ["index.html", "style.css", "README.txt"]:
@@ -119,18 +131,16 @@ def generate_daily_batch():
             new_item["previewClass"] = f"preview-{(len(templates) % 3) + 1}"
             templates.append(new_item)
             
-            # حفظ فوري بعد كل قالب لضمان عدم ضياع أي قالب
             with open("templates.json", "w", encoding="utf-8") as f:
                 json.dump(templates, f, indent=2, ensure_ascii=False)
                 
-            time.sleep(5) # استراحة قصيرة لتجنب حدود الطلبات في API
+            time.sleep(6)
         except Exception as e:
             print(f"Error generating template {index} ({spec['category']}): {e}")
 
 def sync_gumroad_links():
     if not GUMROAD_ACCESS_TOKEN or not os.path.exists("templates.json"):
         return
-    # استخدام رابط API الرسمي الصحيح لـ Gumroad
     res = requests.get("https://gumroad.com", params={"access_token": GUMROAD_ACCESS_TOKEN})
     if res.status_code != 200:
         print("Failed to fetch Gumroad products:", res.text)

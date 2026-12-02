@@ -133,9 +133,22 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove('show'), 3200);
 }
 
-function buyNow(event, itemName, price) {
+function buyItem(event, itemName, price) {
   event.preventDefault();
-  showToast(`Checkout started: ${itemName} ($${price})`);
+
+  // ضع هنا روابط منتجاتك من Gumroad حسب اسم كل منتج في موقعك
+  const gumroadLinks = {
+    'Atwinner AI SaaS': 'https://mouine3.gumroad.com/l/kkddi?wanted=true',
+    'Full Bundle': 'https://gumroad.com',
+    'Template 1': 'https://gumroad.com',
+    'Template 2': 'https://gumroad.com'
+  };
+
+  // البحث عن الرابط المناسب للمنتج، أو استخدام الرابط الرئيسي كاحتياطي
+  const checkoutUrl = gumroadLinks[itemName] || 'https://gumroad.com';
+
+  showToast(`Opening checkout for: ${itemName}...`);
+  window.open(checkoutUrl, '_blank');
 }
 
 // تبديل ألوان المتجر بضغطة زر

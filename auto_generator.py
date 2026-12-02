@@ -38,13 +38,13 @@ def generate_single_template(spec, existing_titles):
     """
     
     response = requests.post(
-        url="https://github.ai",
+        url="https://azure.com",
         headers={
             "Authorization": f"Bearer {MODELS_TOKEN}",
             "Content-Type": "application/json"
         },
         json={
-            "model": "openai/gpt-4o",
+            "model": "gpt-4o",
             "messages": [
                 {"role": "system", "content": "You are an expert UI/UX web developer. Output ONLY raw valid JSON without markdown code fences."},
                 {"role": "user", "content": prompt}

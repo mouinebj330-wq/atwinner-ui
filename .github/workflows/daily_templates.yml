@@ -1,0 +1,39 @@
+name: Daily 6 AI Templates & Gumroad Sync
+
+on:
+  schedule:
+    # يعمل تلقائياً كل يوم الساعة 07:00 صباحاً بتوقيت UTC (07:00 صباحاً بتوقيت الجزائر/تونس/المغرب)
+    - cron: '0 7 * * *'
+  workflow_dispatch: # يتيح لك تشغيله يدوياً في أي وقت من تبويب Actions
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install google-generativeai requests
+
+      - name: Run AI Generator (6 Templates) & Sync Gumroad
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+        run: python auto_generator.py
+
+      - name: Push updates to GitHub
+        run: |
+          git config --local user.email "bot@atwinner.ui"
+          git config --local user.name "Atwinner AI Bot"
+          git add .
+          git commit -m "Auto: Generated 6 daily templates & synced Gumroad links" || exit 0
+          git push

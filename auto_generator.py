@@ -5,7 +5,7 @@ import zipfile
 import requests
 from datetime import datetime
 
-# 1. إعداد المفاتيح (GITHUB_TOKEN يتوفر تلقائياً داخل GitHub Actions!)
+# 1. إعداد المفاتيح (GITHUB_TOKEN يتوفر تلقائياً داخل GitHub Actions)
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
 GUMROAD_ACCESS_TOKEN = os.environ.get("GUMROAD_ACCESS_TOKEN")
 
@@ -141,30 +141,33 @@ def generate_daily_batch():
 def sync_gumroad_links():
     if not GUMROAD_ACCESS_TOKEN or not os.path.exists("templates.json"):
         return
-    res = requests.get("https://gumroad.com", params={"access_token": GUMROAD_ACCESS_TOKEN})
-    if res.status_code != 200:
-        print("Failed to fetch Gumroad products:", res.text)
-        return
+    try:
+        res = requests.get("https://gumroad.com", params={"access_token": GUMROAD_ACCESS_TOKEN}, timeout=30)
+        if res.status_code != 200:
+            print("Failed to fetch Gumroad products:", res.text)
+            return
 
-    products = res.json().get("products", [])
-    with open("templates.json", "r", encoding="utf-8") as f:
-        templates = json.load(f)
+        products = res.json().get("products", [])
+        with open("templates.json", "r", encoding="utf-8") as f:
+            templates = json.load(f)
 
-    updated = False
-    for prod in products:
-        if not prod.get("published"):
-            continue
-        for t in templates:
-            if prod["name"].strip().lower() == t["title"].strip().lower():
-                new_url = f"{prod['short_url']}?wanted=true"
-                if t["buyUrl"] != new_url:
-                    t["buyUrl"] = new_url
-                    t["price"] = int(prod["price"] / 100)
-                    updated = True
+        updated = False
+        for prod in products:
+            if not prod.get("published"):
+                continue
+            for t in templates:
+                if prod["name"].strip().lower() == t["title"].strip().lower():
+                    new_url = f"{prod['short_url']}?wanted=true"
+                    if t["buyUrl"] != new_url:
+                        t["buyUrl"] = new_url
+                        t["price"] = int(prod["price"] / 100)
+                        updated = True
 
-    if updated:
-        with open("templates.json", "w", encoding="utf-8") as f:
-            json.dump(templates, f, indent=2, ensure_ascii=False)
+        if updated:
+            with open("templates.json", "w", encoding="utf-8") as f:
+                json.dump(templates, f, indent=2, ensure_ascii=False)
+    except Exception as e:
+        print(f"Skipping Gumroad sync due to error: {e}")
 
 if __name__ == "__main__":
     sync_gumroad_links()

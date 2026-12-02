@@ -115,6 +115,20 @@ def ask_ai(system_msg, user_msg):
 
     raise RuntimeError("Groq retries exhausted")
 
+def clean_code_fences(text):
+    text = text.strip()
+
+    if text.startswith("```"):
+        first_newline = text.find("\n")
+        if first_newline != -1:
+            text = text[first_newline + 1:]
+
+    if text.endswith("```"):
+        text = text[:-3]
+
+    return text.strip()
+
+
 class TemplateHTMLChecker(HTMLParser):
 
     def __init__(self):

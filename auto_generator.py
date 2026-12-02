@@ -18,25 +18,7 @@ DAILY_BATCH = [
     {"category": "trending", "type_instruction": f"Web template inspired by the hottest tech or design trends around {TODAY_DATE}."}
 ]
 
-def generate_single_template(spec, existing_titles):
-    prompt = f"""
-    Create a complete, responsive single-page HTML/CSS web template.
-    Design Direction: {spec['type_instruction']}
-    Avoid duplicating any of these existing titles: {existing_titles}
-
-    Return ONLY a valid JSON object with these exact keys (no markdown formatting):
-    {{
-      "title": "Short catchy English title",
-      "slug": "unique-kebab-case-folder-name",
-      "category": "{spec['category']}",
-      "price": 29,
-      "description": "Two-sentence compelling English sales description",
-      "tags": ["HTML/CSS", "Responsive", "{spec['category'].capitalize()}"],
-      "html_code": "Full valid index.html code linking to style.css",
-      "css_code": "Full modern style.css code"
-    }}
-    """
-    
+def ask_ai(system_msg, user_msg):
     response = requests.post(
         url="https://azure.com",
         headers={
@@ -46,58 +28,95 @@ def generate_single_template(spec, existing_titles):
         json={
             "model": "gpt-4o",
             "messages": [
-                {"role": "system", "content": "You are an expert UI/UX web developer. Output ONLY raw valid JSON without markdown code fences."},
-                {"role": "user", "content": prompt}
+                {"role": "system", "content": system_msg},
+                {"role": "user", "content": user_msg}
             ],
-            "temperature": 0.7
+            "temperature": 0.7,
+            "max_tokens": 4000
         },
         timeout=120
     )
+    if response.status_code != 200:
+        raise Exception(f"API Error {response.status_code}: {response.text}")
     
-    response.raise_for_status()
-    result_text = response.json()["choices"][0]["message"]["content"].strip()
-    
-    if result_text.startswith("```json"):
-        result_text = result_text[7:]
-    if result_text.startswith("```"):
-        result_text = result_text[3:]
-    if result_text.endswith("```"):
-        result_text = result_text[:-3]
-    
-    data = json.loads(result_text.strip())
+    data = response.json()
+    content = data["choices"][0]["message"]["content"]
+    if not content:
+        raise Exception(f"Empty AI response: {data}")
+    return content.strip()
 
-    slug = f"{data['slug']}-{int(time.time())}"
+def clean_code_fences(text):
+    if text.startswith("```"):
+        first_newline = text.find("\n")
+        if first_newline != -1:
+            text = text[first_newline+1:]
+    if text.endswith("```"):
+        text = text[:-3]
+    return text.strip()
+
+def generate_single_template(spec, existing_titles):
+    # الخطوة 1: توليد البيانات التعريفية فقط بصيغة JSON خفيفة ومضمونة
+    meta_prompt = f"""
+    Invent a unique web template concept.
+    Direction: {spec['type_instruction']}
+    Do NOT use any of these titles: {existing_titles}
+    Return ONLY a valid JSON object with these keys:
+    {{
+      "title": "Short catchy English title (2-4 words)",
+      "slug": "kebab-case-name",
+      "price": 29,
+      "description": "Two-sentence compelling English sales description.",
+      "tags": ["HTML/CSS", "Responsive", "{spec['category'].capitalize()}"]
+    }}
+    """
+    meta_raw = ask_ai("Output ONLY raw valid JSON.", meta_prompt)
+    meta = json.loads(clean_code_fences(meta_raw))
+
+    # الخطوة 2: توليد كود الموقع الكامل (HTML + CSS مدمج) مباشرة بدون قيود JSON
+    code_prompt = f"""
+    Build a complete, stunning, responsive single-file HTML5 landing page (with embedded <style> CSS inside <head>) for:
+    Title: {meta['title']}
+    Concept: {meta['description']}
+    Style Direction: {spec['type_instruction']}
+    Include modern typography, responsive grid/flexbox layout, hover animations, hero section, features, and footer.
+    Output ONLY the complete HTML code starting with <!DOCTYPE html>.
+    """
+    html_raw = ask_ai("You are a world-class frontend designer. Output ONLY raw HTML code.", code_prompt)
+    html_code = clean_code_fences(html_raw)
+
+    slug = f"{meta['slug']}-{int(time.time())}"
     demo_dir = f"templates/{slug}"
     zip_dir = "ready_to_upload"
     os.makedirs(demo_dir, exist_ok=True)
     os.makedirs(zip_dir, exist_ok=True)
 
     with open(f"{demo_dir}/index.html", "w", encoding="utf-8") as f:
-        f.write(data["html_code"])
-    with open(f"{demo_dir}/style.css", "w", encoding="utf-8") as f:
-        f.write(data["css_code"])
+        f.write(html_code)
     with open(f"{demo_dir}/README.txt", "w", encoding="utf-8") as f:
-        f.write(f"# {data['title']}\n\n1. Extract the ZIP.\n2. Open index.html in your browser.\n3. Customize text and colors easily.\n\n© Atwinner.ui")
+        f.write(f"# {meta['title']}\n\n1. Extract the ZIP.\n2. Open index.html in your browser or code editor.\n3. Customize text and colors easily.\n\n© Atwinner.ui")
 
     zip_path = f"{zip_dir}/{slug}.zip"
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
-        for file_name in ["index.html", "style.css", "README.txt"]:
+        for file_name in ["index.html", "README.txt"]:
             zipf.write(f"{demo_dir}/{file_name}", arcname=f"{slug}/{file_name}")
 
     return {
-        "title": data["title"],
+        "title": meta["title"],
         "category": spec["category"],
-        "price": data.get("price", 29),
-        "description": data["description"],
-        "tags": data["tags"],
+        "price": meta.get("price", 29),
+        "description": meta["description"],
+        "tags": meta["tags"],
         "demoUrl": f"{demo_dir}/index.html",
         "buyUrl": "https://gumroad.com"
     }
 
 def generate_daily_batch():
     if os.path.exists("templates.json"):
-        with open("templates.json", "r", encoding="utf-8") as f:
-            templates = json.load(f)
+        try:
+            with open("templates.json", "r", encoding="utf-8") as f:
+                templates = json.load(f)
+        except Exception:
+            templates = []
     else:
         templates = []
 
@@ -113,7 +132,7 @@ def generate_daily_batch():
             
             with open("templates.json", "w", encoding="utf-8") as f:
                 json.dump(templates, f, indent=2, ensure_ascii=False)
-                
+            print(f"Successfully generated: {new_item['title']}")
             time.sleep(6)
         except Exception as e:
             print(f"Error generating template {index} ({spec['category']}): {e}")

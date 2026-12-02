@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bento Grid Showcase</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#ff6b6b;
+  --primary-dark:#ff4757;
+  --bg:#f5f7fa;
+  --card-bg:#ffffff;
+  --text:#333333;
+  --font:"Inter", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font);color:var(--text);background:var(--bg);}
+header{background:linear-gradient(135deg,#f5f7fa,#c3cfe2);color:var(--text);display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:0 1rem;}
+header h1{font-size:3rem;margin-bottom:.5rem;font-weight:700;}
+header p{font-size:1.25rem;margin-bottom:1.5rem;max-width:600px;}
+.btn{display:inline-block;padding:.75rem 1.5rem;background:var(--primary);color:#fff;border:none;border-radius:4px;font-weight:600;cursor:pointer;text-decoration:none;transition:background .3s;}
+.btn:hover{background:var(--primary-dark);}
+main{max-width:1200px;margin:auto;padding:3rem 1rem;}
+section{margin-bottom:4rem;}
+h2{font-size:2rem;margin-bottom:1rem;text-align:center;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.card{background:var(--card-bg);border-radius:8px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.05);transition:transform .3s,box-shadow .3s;}
+.card:hover{transform:scale(1.03);box-shadow:0 6px 20px rgba(0,0,0,.1);}
+.card img{width:100%;height:180px;object-fit:cover;}
+.card-content{padding:1rem;}
+.card-content h3{font-size:1.25rem;margin-bottom:.5rem;}
+.card-content p{font-size:.95rem;margin-bottom:.75rem;color:#555;}
+.card-content a{color:var(--primary);text-decoration:none;font-weight:600;}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;text-align:center;}
+.features .feature{background:var(--card-bg);padding:1.5rem;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.05);transition:transform .3s,box-shadow .3s;}
+.features .feature:hover{transform:scale(1.05);box-shadow:0 6px 20px rgba(0,0,0,.1);}
+.features .feature i{font-size:2.5rem;color:var(--primary);margin-bottom:.75rem;}
+footer{background:#222;color:#ddd;text-align:center;padding:1.5rem 1rem;font-size:.9rem;}
+@media(max-width:600px){
+  header h1{font-size:2.5rem;}
+  header p{font-size:1.15rem;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Bento Grid Showcase</h1>
+    <p>Show off your projects with a clean, minimalist Bento Grid layout that adapts to every screen. Each card is a story, and every swipe feels like a breath of fresh design.</p>
+    <a href="#projects" class="btn">View Projects</a>
+  </div>
+</header>
+<main>
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="card">
+        <img src="https://source.unsplash.com/random/400x300?sig=1" alt="Project 1">
+        <div class="card-content">
+          <h3>Project One</h3>
+          <p>A brief description of the project, highlighting key features and technologies used.</p>
+          <a href="#">Learn More</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://source.unsplash.com/random/400x300?sig=2" alt="Project 2">
+        <div class="card-content">
+          <h3>Project Two</h3>
+          <p>Exploring innovative solutions with modern web development practices.</p>
+          <a href="#">Learn More</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://source.unsplash.com/random/400x300?sig=3" alt="Project 3">
+        <div class="card-content">
+          <h3>Project Three</h3>
+          <p>Designing intuitive interfaces that enhance user experience.</p>
+          <a href="#">Learn More</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://source.unsplash.com/random/400x300?sig=4" alt="Project 4">
+        <div class="card-content">
+          <h3>Project Four</h3>
+          <p>Leveraging APIs and data visualization for impactful storytelling.</p>
+          <a href="#">Learn More</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://source.unsplash.com/random/400x300?sig=5" alt="Project 5">
+        <div class="card-content">
+          <h3>Project Five</h3>
+          <p>A mobile-first approach to responsive web design.</p>
+          <a href="#">Learn More</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://source.unsplash.com/random/400x300?sig=6" alt="Project 6">
+        <div class="card-content">
+          <h3>Project Six</h3>
+          <p>Integrating real-time data streams into interactive dashboards.</p>
+          <a href="#">Learn More</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="features">
+    <h2>Why Choose This Portfolio</h2>
+    <div class="features">
+      <div class="feature">
+        <i>🌱</i>
+        <h3>Eco-Friendly</h3>
+        <p>Optimized assets for fast loading and reduced energy consumption.</p>
+      </div>
+      <div class="feature">
+        <i>💡</i>
+        <h3>Creative Design</h3>
+        <p>Minimalist aesthetics that keep the focus on your work.</p>
+      </div>
+      <div class="feature">
+        <i>⚙️</i>
+        <h3>Tech Stack</h3>
+        <p>Built with HTML5, CSS3, and modern JavaScript practices.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2026 Bento Grid Showcase. All rights reserved.</p>
+</footer>
+</body>
+</html>

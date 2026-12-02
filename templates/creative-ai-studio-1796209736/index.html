@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Creative AI Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#4f46e5;
+  --secondary:#6366f1;
+  --bg:#f9fafb;
+  --text:#1f2937;
+  --accent:#f59e0b;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+img{max-width:100%;display:block;}
+.container{max-width:1200px;margin:auto;padding:0 1rem;}
+header{background:url('https://images.unsplash.com/photo-1508921912186-1c6f3f2e5c8b?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;height:100vh;display:flex;align-items:center;justify-content:center;position:relative;}
+header::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);}
+.hero{position:relative;text-align:center;color:#fff;z-index:1;}
+.hero h1{font-size:3rem;font-weight:700;margin-bottom:.5rem;}
+.hero p{font-size:1.25rem;margin-bottom:1.5rem;}
+.btn{display:inline-block;padding:.75rem 1.5rem;background:var(--primary);color:#fff;border-radius:.5rem;font-weight:600;transition:background .3s;}
+.btn:hover{background:var(--accent);}
+section{padding:4rem 0;}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;}
+.feature-card{background:#fff;padding:2rem;border-radius:.75rem;box-shadow:0 4px 12px rgba(0,0,0,.05);text-align:center;transition:transform .3s,box-shadow .3s;}
+.feature-card:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(0,0,0,.1);}
+.feature-card i{font-size:3rem;color:var(--primary);margin-bottom:.75rem;}
+.feature-card h3{font-weight:600;margin-bottom:.5rem;}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;}
+.card{background:#fff;border-radius:.5rem;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.05);transition:transform .3s,box-shadow .3s;}
+.card:hover{transform:scale(1.03);box-shadow:0 8px 20px rgba(0,0,0,.1);}
+.card-media{position:relative;overflow:hidden;}
+.card-media img{height:200px;object-fit:cover;}
+.card-media video{width:100%;height:200px;object-fit:cover;}
+.card-media audio{width:100%;}
+.card-body{padding:1rem;}
+.card-body h4{font-size:1rem;margin-bottom:.5rem;}
+.card-body p{font-size:.875rem;color:#6b7280;}
+footer{background:#111;color:#fff;text-align:center;padding:2rem 0;}
+footer a{color:var(--primary);}
+.social{display:flex;justify-content:center;gap:1rem;margin-top:.5rem;}
+.social a{font-size:1.5rem;transition:color .3s;}
+.social a:hover{color:var(--accent);}
+@media(max-width:768px){
+  header{height:70vh;}
+  .hero h1{font-size:2.5rem;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero container">
+    <h1>Creative AI Studio</h1>
+    <p>Unleash your imagination with AI-generated images, videos, and audio.</p>
+    <a href="#gallery" class="btn">Explore Gallery</a>
+  </div>
+</header>
+
+<section id="features">
+  <div class="container">
+    <h2 style="text-align:center;margin-bottom:2rem;">Our Features</h2>
+    <div class="features">
+      <div class="feature-card">
+        <i>🖼️</i>
+        <h3>Image Generation</h3>
+        <p>Create stunning visuals tailored to your brand.</p>
+      </div>
+      <div class="feature-card">
+        <i>🎥</i>
+        <h3>Video Creation</h3>
+        <p>Generate engaging videos in seconds.</p>
+      </div>
+      <div class="feature-card">
+        <i>🎵</i>
+        <h3>Audio Production</h3>
+        <p>Produce unique soundscapes and voiceovers.</p>
+      </div>
+      <div class="feature-card">
+        <i>⚡</i>
+        <h3>Fast & Reliable</h3>
+        <p>Instant results with high quality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <h2 style="text-align:center;margin-bottom:2rem;">Dynamic Gallery</h2>
+    <div class="gallery">
+      <div class="card">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1584395630827-860eee694d7b?auto=format&fit=crop&w=400&q=80" alt="AI Art">
+        </div>
+        <div class="card-body">
+          <h4>AI-Generated Landscape</h4>
+          <p>High-resolution, surreal scenery.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-media">
+          <video muted autoplay loop playsinline>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="card-body">
+          <h4>Animated AI Video</h4>
+          <p>Dynamic motion graphics.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-media">
+          <audio controls>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+        <div class="card-body">
+          <h4>AI Synthesized Music</h4>
+          <p>Original soundtrack for your projects.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80" alt="AI Portrait">
+        </div>
+        <div class="card-body">
+          <h4>AI Portrait</h4>
+          <p>Customizable human-like characters.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-media">
+          <video muted autoplay loop playsinline>
+            <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="card-body">
+          <h4>AI Video Demo</h4>
+          <p>Showcase of creative potential.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-media">
+          <audio controls>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+        <div class="card-body">
+          <h4>Ambient AI Audio</h4>
+          <p>Background sounds for immersion.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Creative AI Studio. All rights reserved.</p>
+    <div class="social">
+      <a href="#" aria-label="Twitter">🐦</a>
+      <a href="#" aria-label="LinkedIn">💼</a>
+      <a href="#" aria-label="GitHub">🐙</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

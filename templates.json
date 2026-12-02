@@ -5,9 +5,88 @@
     "category": "portfolio",
     "price": 29,
     "description": "Minimalist Bento Grid portfolio designed to showcase projects, skills, and services cleanly.",
-    "tags": ["HTML/CSS", "Tailwind Ready", "JS"],
+    "tags": [
+      "HTML/CSS",
+      "Tailwind Ready",
+      "JS"
+    ],
     "previewClass": "preview-1",
     "demoUrl": "templates/portfolio-pro/index.html",
     "buyUrl": "https://gumroad.com"
+  },
+  {
+    "title": "AI SaaS Nexus",
+    "category": "saas",
+    "price": 29,
+    "description": "Elevate your workflow with a sleek, AI-powered SaaS platform that transforms ideas into action. Experience the future of productivity with a dark Bento Grid aesthetic and intuitive pricing.",
+    "tags": [
+      "HTML/CSS",
+      "Responsive",
+      "Saas"
+    ],
+    "demoUrl": "templates/ai-saas-nexus-1796209718/index.html",
+    "buyUrl": "https://gumroad.com",
+    "id": 2,
+    "previewClass": "preview-2"
+  },
+  {
+    "title": "Agent Boost",
+    "category": "saas",
+    "price": 29,
+    "description": "Elevate your team's efficiency with an AI-powered productivity hub that streamlines workflows and automates routine tasks. Designed with clean typography and intuitive UI mockups, it delivers a seamless experience for agents and administrators alike.",
+    "tags": [
+      "HTML/CSS",
+      "Responsive",
+      "Saas"
+    ],
+    "demoUrl": "templates/agent-boost-1796209727/index.html",
+    "buyUrl": "https://gumroad.com",
+    "id": 3,
+    "previewClass": "preview-3"
+  },
+  {
+    "title": "Creative AI Studio",
+    "category": "saas",
+    "price": 29,
+    "description": "Unleash your imagination with a sleek landing page that showcases AI-generated images, videos, and audio in a dynamic gallery. Perfect for studios looking to captivate visitors and convert leads effortlessly.",
+    "tags": [
+      "HTML/CSS",
+      "Responsive",
+      "Saas"
+    ],
+    "demoUrl": "templates/creative-ai-studio-1796209736/index.html",
+    "buyUrl": "https://gumroad.com",
+    "id": 4,
+    "previewClass": "preview-1"
+  },
+  {
+    "title": "Bento Grid Showcase",
+    "category": "portfolio",
+    "price": 29,
+    "description": "Show off your projects with a clean, minimalist Bento Grid layout that adapts to every screen. Each card is a story, and every swipe feels like a breath of fresh design.",
+    "tags": [
+      "HTML/CSS",
+      "Responsive",
+      "Portfolio"
+    ],
+    "demoUrl": "templates/bento-grid-showcase-1796209745/index.html",
+    "buyUrl": "https://gumroad.com",
+    "id": 5,
+    "previewClass": "preview-2"
+  },
+  {
+    "title": "Neon Grid",
+    "category": "trending",
+    "price": 29,
+    "description": "Bright, modular neon grid layout for tech startups and creative agencies. Built with clean CSS, it adapts instantly to any device, delivering a futuristic look that captivates audiences.",
+    "tags": [
+      "HTML/CSS",
+      "Responsive",
+      "Trending"
+    ],
+    "demoUrl": "templates/neon-grid-1796209756/index.html",
+    "buyUrl": "https://gumroad.com",
+    "id": 6,
+    "previewClass": "preview-3"
   }
 ]

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI SaaS Nexus</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#111;
+  --text:#eaeaea;
+  --accent:#4f46e5;
+  --accent-hover:#4338ca;
+  --card-bg:#1e1e1e;
+  --card-hover:#2a2a2a;
+  --border:#333;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;height:auto;}
+.container{max-width:1200px;margin:auto;padding:0 1rem;}
+h1,h2,h3{color:var(--text);}
+h1{font-size:2.5rem;line-height:1.2;}
+h2{font-size:2rem;margin-bottom:.5rem;}
+h3{font-size:1.5rem;margin-bottom:.5rem;}
+p{margin-bottom:1rem;}
+button{background:var(--accent);color:#fff;border:none;padding:.75rem 1.5rem;font-weight:600;border-radius:.5rem;cursor:pointer;transition:background .3s;}
+button:hover{background:var(--accent-hover);}
+section{padding:4rem 0;}
+.hero{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 4rem);background:url('https://images.unsplash.com/photo-1527439400601-9e5e0c4d6e9f?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;}
+.hero .content{max-width:600px;text-align:center;background:rgba(0,0,0,.5);padding:2rem;border-radius:.5rem;}
+.hero h1{font-size:3rem;color:#fff;margin-bottom:.5rem;}
+.hero p{color:#ddd;font-size:1.125rem;margin-bottom:1.5rem;}
+.hero button{font-size:1rem;}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+.feature-card{background:var(--card-bg);padding:1.5rem;border-radius:.75rem;transition:transform .3s,background .3s,box-shadow .3s;}
+.feature-card:hover{transform:translateY(-5px);background:var(--card-hover);box-shadow:0 8px 20px rgba(0,0,0,.3);}
+.feature-card h3{margin-bottom:.75rem;color:var(--accent);}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.pricing-card{background:var(--card-bg);padding:2rem;border-radius:.75rem;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,box-shadow .3s;}
+.pricing-card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,.4);}
+.pricing-card .price{font-size:2.5rem;color:var(--accent);font-weight:700;margin-bottom:.5rem;}
+.pricing-card ul{list-style:none;margin:1rem 0;}
+.pricing-card li{margin-bottom:.5rem;}
+.pricing-card button{margin-top:1rem;}
+footer{background:var(--border);color:#aaa;padding:2rem 0;text-align:center;font-size:.875rem;}
+footer a{color:#aaa;margin:0 .5rem;}
+@media(max-width:600px){
+  .hero h1{font-size:2.25rem;}
+  .hero p{font-size:1rem;}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="content container">
+    <h1>AI SaaS Nexus</h1>
+    <p>Elevate your workflow with a sleek, AI-powered SaaS platform that transforms ideas into action. Experience the future of productivity with a dark Bento Grid aesthetic and intuitive pricing.</p>
+    <button>Get Started</button>
+  </div>
+</header>
+
+<main>
+  <section class="features container">
+    <h2>Key Features</h2>
+    <div class="feature-card">
+      <h3>Intelligent Automation</h3>
+      <p>Automate repetitive tasks with AI-driven workflows, saving time and reducing errors.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Real-Time Analytics</h3>
+      <p>Get actionable insights with dashboards that update in real time.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Seamless Integrations</h3>
+      <p>Connect with your favorite tools—CRM, email, project management—without friction.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Customizable AI Models</h3>
+      <p>Fine‑tune models to match your business needs and data privacy standards.</p>
+    </div>
+  </section>
+
+  <section class="pricing container">
+    <h2>Pricing</h2>
+    <div class="pricing-card">
+      <div>
+        <h3>Basic</h3>
+        <div class="price">$19/mo</div>
+        <ul>
+          <li>5 AI Projects</li>
+          <li>Basic Analytics</li>
+          <li>Community Support</li>
+        </ul>
+      </div>
+      <button>Choose Plan</button>
+    </div>
+    <div class="pricing-card">
+      <div>
+        <h3>Pro</h3>
+        <div class="price">$49/mo</div>
+        <ul>
+          <li>Unlimited AI Projects</li>
+          <li>Advanced Analytics</li>
+          <li>Email & Chat Support</li>
+          <li>API Access</li>
+        </ul>
+      </div>
+      <button>Choose Plan</button>
+    </div>
+    <div class="pricing-card">
+      <div>
+        <h3>Enterprise</h3>
+        <div class="price">Contact Us</div>
+        <ul>
+          <li>All Pro Features</li>
+          <li>Dedicated Account Manager</li>
+          <li>Custom SLA</li>
+          <li>On‑Prem & Cloud Options</li>
+        </ul>
+      </div>
+      <button>Contact Sales</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 AI SaaS Nexus. All rights reserved.</p>
+    <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Agent Boost</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#4f46e5;
+  --primary-hover:#4338ca;
+  --bg:#f9fafb;
+  --text:#111827;
+  --accent:#f59e0b;
+  --card:#ffffff;
+  --shadow:0 4px 12px rgba(0,0,0,0.1);
+  --transition:.3s ease;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+.container{max-width:1200px;margin:auto;padding:0 1rem;}
+header{background:linear-gradient(135deg,#4f46e5,#6d28d9);color:#fff;}
+.hero{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:80vh;
+  text-align:center;
+  padding:2rem 0;
+}
+.hero h1{font-size:3rem;font-weight:700;margin-bottom:.5rem;}
+.hero p{font-size:1.25rem;margin-bottom:2rem;}
+.hero .btn{padding:1rem 2rem;font-size:1rem;font-weight:600;border:none;border-radius:.5rem;background:var(--accent);color:#fff;cursor:pointer;transition:var(--transition);}
+.hero .btn:hover{background:darken(var(--accent),10%);}
+.features{padding:4rem 0;background:#fff;}
+.features h2{font-size:2.5rem;text-align:center;margin-bottom:2rem;}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:2rem;
+}
+.card{
+  background:var(--card);
+  border-radius:.75rem;
+  box-shadow:var(--shadow);
+  padding:2rem;
+  text-align:center;
+  transition:var(--transition);
+}
+.card:hover{transform:translateY(-8px);box-shadow:0 12px 24px rgba(0,0,0,0.15);}
+.card img{width:60px;height:60px;margin-bottom:1rem;}
+.card h3{font-size:1.5rem;margin-bottom:.5rem;}
+.card p{font-size:1rem;color:#6b7280;}
+.ui-mockups{padding:4rem 0;background:#f3f4f6;}
+.ui-mockups h2{text-align:center;font-size:2.5rem;margin-bottom:2rem;}
+.mockup-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:1.5rem;
+  justify-items:center;
+}
+.mockup-grid img{border-radius:.5rem;box-shadow:var(--shadow);}
+footer{background:#111827;color:#d1d5db;padding:2rem 0;text-align:center;}
+footer p{margin-bottom:.5rem;}
+footer a{color:var(--accent);transition:var(--transition);}
+footer a:hover{color:var(--primary);}
+@media (max-width:640px){
+  .hero h1{font-size:2.25rem;}
+  .hero p{font-size:1.1rem;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container hero">
+    <h1>Agent Boost</h1>
+    <p>Elevate your team's efficiency with an AI-powered productivity hub that streamlines workflows and automates routine tasks.</p>
+    <a href="#features" class="btn">Get Started</a>
+  </div>
+</header>
+
+<section id="features" class="features">
+  <div class="container">
+    <h2>Key Features</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://img.icons8.com/ios-filled/100/4f46e5/automation.png" alt="Automation">
+        <h3>Automated Workflows</h3>
+        <p>Let AI handle repetitive tasks, freeing agents for high-value work.</p>
+      </div>
+      <div class="card">
+        <img src="https://img.icons8.com/ios-filled/100/4f46e5/analytics.png" alt="Analytics">
+        <h3>Real-time Analytics</h3>
+        <p>Track performance metrics and gain actionable insights instantly.</p>
+      </div>
+      <div class="card">
+        <img src="https://img.icons8.com/ios-filled/100/4f46e5/integration.png" alt="Integrations">
+        <h3>Seamless Integrations</h3>
+        <p>Connect with your existing tools and platforms effortlessly.</p>
+      </div>
+      <div class="card">
+        <img src="https://img.icons8.com/ios-filled/100/4f46e5/security.png" alt="Security">
+        <h3>Enterprise Security</h3>
+        <p>Robust security protocols to protect sensitive data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ui-mockups">
+  <div class="container">
+    <h2>UI Mockups</h2>
+    <div class="mockup-grid">
+      <img src="https://via.placeholder.com/350x200?text=Dashboard+Mockup" alt="Dashboard">
+      <img src="https://via.placeholder.com/350x200?text=Workflow+Editor" alt="Workflow Editor">
+      <img src="https://via.placeholder.com/350x200?text=Analytics+Dashboard" alt="Analytics Dashboard">
+      <img src="https://via.placeholder.com/350x200?text=Admin+Console" alt="Admin Console">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Agent Boost. All rights reserved.</p>
+    <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+  </div>
+</footer>
+</body>
+</html>

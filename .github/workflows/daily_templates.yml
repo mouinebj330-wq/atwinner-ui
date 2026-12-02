@@ -19,7 +19,7 @@ jobs:
       - run: pip install requests
       - name: Run AI Generator (6 Templates) & Sync Gumroad
         env:
-          MODELS_TOKEN: ${{ secrets.MODELS_TOKEN }}
+          MODELS_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
         run: python auto_generator.py
       - name: Push updates to GitHub

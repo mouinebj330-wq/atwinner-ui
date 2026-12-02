@@ -5,37 +5,17 @@ import zipfile
 import requests
 from datetime import datetime
 
-# 1. إعداد المفاتيح (GITHUB_TOKEN يتوفر تلقائياً داخل GitHub Actions)
-GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
+MODELS_TOKEN = os.environ.get("MODELS_TOKEN")
 GUMROAD_ACCESS_TOKEN = os.environ.get("GUMROAD_ACCESS_TOKEN")
 
-# 2. تحديد القوالب الستة المطلوبة يومياً
 TODAY_DATE = datetime.now().strftime("%Y-%m-%d")
 DAILY_BATCH = [
-    {
-        "category": "saas",
-        "type_instruction": "Modern AI SaaS landing page with pricing table, interactive feature cards, and dark Bento Grid aesthetic."
-    },
-    {
-        "category": "saas",
-        "type_instruction": "AI productivity tool or AI agent platform landing page with sleek UI mockups, waitlist/CTA, and clean typography."
-    },
-    {
-        "category": "saas",
-        "type_instruction": "AI creative studio (image, video, or audio generation) landing page with showcase gallery and modern gradients."
-    },
-    {
-        "category": "portfolio",
-        "type_instruction": "Minimalist, high-end creative developer or designer Bento Grid portfolio with project cards and smooth layout."
-    },
-    {
-        "category": "experimental",
-        "type_instruction": "Quirky, eccentric, avant-garde web template (e.g., neo-brutalism, retro OS 95, cyber-y2k, or unconventional interactive layout)."
-    },
-    {
-        "category": "trending",
-        "type_instruction": f"Web template inspired by the hottest tech, design, or digital product trends around {TODAY_DATE}."
-    }
+    {"category": "saas", "type_instruction": "Modern AI SaaS landing page with pricing table, feature cards, and dark Bento Grid aesthetic."},
+    {"category": "saas", "type_instruction": "AI productivity tool or AI agent platform landing page with UI mockups and clean typography."},
+    {"category": "saas", "type_instruction": "AI creative studio (image, video, or audio generation) landing page with showcase gallery."},
+    {"category": "portfolio", "type_instruction": "Minimalist creative developer or designer Bento Grid portfolio with project cards."},
+    {"category": "experimental", "type_instruction": "Quirky, eccentric, avant-garde web template (neo-brutalism, retro OS 95, or cyber-y2k)."},
+    {"category": "trending", "type_instruction": f"Web template inspired by the hottest tech or design trends around {TODAY_DATE}."}
 ]
 
 def generate_single_template(spec, existing_titles):
@@ -58,13 +38,13 @@ def generate_single_template(spec, existing_titles):
     """
     
     response = requests.post(
-        url="https://azure.com",
+        url="https://github.ai",
         headers={
-            "Authorization": f"Bearer {GITHUB_TOKEN}",
+            "Authorization": f"Bearer {MODELS_TOKEN}",
             "Content-Type": "application/json"
         },
         json={
-            "model": "gpt-4o",
+            "model": "openai/gpt-4o",
             "messages": [
                 {"role": "system", "content": "You are an expert UI/UX web developer. Output ONLY raw valid JSON without markdown code fences."},
                 {"role": "user", "content": prompt}
@@ -144,9 +124,7 @@ def sync_gumroad_links():
     try:
         res = requests.get("https://gumroad.com", params={"access_token": GUMROAD_ACCESS_TOKEN}, timeout=30)
         if res.status_code != 200:
-            print("Failed to fetch Gumroad products:", res.text)
             return
-
         products = res.json().get("products", [])
         with open("templates.json", "r", encoding="utf-8") as f:
             templates = json.load(f)
@@ -167,7 +145,7 @@ def sync_gumroad_links():
             with open("templates.json", "w", encoding="utf-8") as f:
                 json.dump(templates, f, indent=2, ensure_ascii=False)
     except Exception as e:
-        print(f"Skipping Gumroad sync due to error: {e}")
+        print(f"Skipping Gumroad sync: {e}")
 
 if __name__ == "__main__":
     sync_gumroad_links()

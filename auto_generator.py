@@ -5,7 +5,7 @@ import zipfile
 import requests
 from datetime import datetime
 
-MODELS_API_KEY = os.environ.get("GROQ_API_KEY")
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 GUMROAD_ACCESS_TOKEN = os.environ.get("GUMROAD_ACCESS_TOKEN")
 
 TODAY_DATE = datetime.now().strftime("%Y-%m-%d")

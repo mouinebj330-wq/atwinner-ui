@@ -1,3 +1,4 @@
+import random
 import os
 import json
 import time
@@ -20,55 +21,65 @@ DAILY_BATCH = [
 
 def ask_ai(system_msg, user_msg):
     if not GROQ_API_KEY:
-        raise ValueError("GROQ_API_KEY is missing from GitHub Secrets")
+        raise ValueError("GROQ_API_KEY is missing")
 
     url = "https://api.groq.com/openai/v1/chat/completions"
 
-    response = requests.post(
-        url,
-        headers={
-            "Authorization": f"Bearer {GROQ_API_KEY}",
-            "Content-Type": "application/json"
-        },
-        json={
-            "model": "openai/gpt-oss-20b",
-            "messages": [
-                {"role": "system", "content": system_msg},
-                {"role": "user", "content": user_msg}
-            ],
-            "temperature": 0.7,
-            "max_completion_tokens": 4000
-        },
-        timeout=120
-    )
-
-    if response.status_code != 200:
-        raise RuntimeError(
-            f"Groq API Error {response.status_code}: "
-            f"{response.text[:1000]}"
+    for attempt in range(6):
+        response = requests.post(
+            url,
+            headers={
+                "Authorization": f"Bearer {GROQ_API_KEY}",
+                "Content-Type": "application/json"
+            },
+            json={
+                "model": "openai/gpt-oss-20b",
+                "messages": [
+                    {"role": "system", "content": system_msg},
+                    {"role": "user", "content": user_msg}
+                ],
+                "temperature": 0.7,
+                "max_completion_tokens": 3000
+            },
+            timeout=120
         )
 
-    try:
+        if response.status_code == 429:
+            retry_after = response.headers.get("Retry-After")
+
+            try:
+                wait = float(retry_after) if retry_after else 30 * (attempt + 1)
+            except ValueError:
+                wait = 30 * (attempt + 1)
+
+            wait = min(wait, 180)
+
+            print(
+                f"Groq rate limit reached. "
+                f"Retry {attempt + 1}/6 after {wait} seconds."
+            )
+
+            if attempt == 5:
+                response.raise_for_status()
+
+            time.sleep(wait + random.uniform(1, 5))
+            continue
+
+        if response.status_code != 200:
+            raise RuntimeError(
+                f"Groq API Error {response.status_code}: "
+                f"{response.text[:1000]}"
+            )
+
         data = response.json()
         content = data["choices"][0]["message"]["content"]
-    except (ValueError, KeyError, IndexError, TypeError) as error:
-        raise RuntimeError(
-            f"Invalid Groq response: {response.text[:1000]}"
-        ) from error
 
-    if not content or not content.strip():
-        raise RuntimeError("Groq returned empty content")
+        if not content or not content.strip():
+            raise RuntimeError("Groq returned empty content")
 
-    return content.strip()
+        return content.strip()
 
-def clean_code_fences(text):
-    if text.startswith("```"):
-        first_newline = text.find("\n")
-        if first_newline != -1:
-            text = text[first_newline+1:]
-    if text.endswith("```"):
-        text = text[:-3]
-    return text.strip()
+    raise RuntimeError("Groq retries exhausted")
 
 def generate_single_template(spec, existing_titles):
     # الخطوة 1: توليد البيانات التعريفية فقط بصيغة JSON خفيفة ومضمونة
@@ -149,7 +160,7 @@ def generate_daily_batch():
             with open("templates.json", "w", encoding="utf-8") as f:
                 json.dump(templates, f, indent=2, ensure_ascii=False)
             print(f"Successfully generated: {new_item['title']}")
-            time.sleep(6)
+            time.sleep(20)
         except Exception as e:
             print(f"Error generating template {index} ({spec['category']}): {e}")
 

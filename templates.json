@@ -88,5 +88,20 @@
     "buyUrl": "https://gumroad.com",
     "id": 6,
     "previewClass": "preview-3"
+  },
+  {
+    "title": "Eloquent Edge",
+    "category": "portfolio",
+    "price": 29,
+    "description": "Showcase your craft with a sleek, editorial-inspired portfolio that blends refined typography and subtle animations. Built for creators who value minimalism without compromising impact, this template offers a responsive design that adapts gracefully to any device.",
+    "tags": [
+      "HTML/CSS",
+      "Responsive",
+      "Portfolio"
+    ],
+    "demoUrl": "templates/eloquent-edge-1796446367/index.html",
+    "buyUrl": "https://gumroad.com",
+    "id": 7,
+    "previewClass": "preview-1"
   }
 ]
